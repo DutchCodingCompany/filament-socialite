@@ -213,7 +213,8 @@ class FilamentSocialitePlugin implements Plugin
 
     public function getPanel(): Panel
     {
-        return Filament::getPanel($this->getPanelId());
+        return Filament::getPanel($this->getPanelId())
+            ?? throw new ImplementationException("Panel [{$this->getPanelId()}] not found.");
     }
 
     public function getPanelId(): string
