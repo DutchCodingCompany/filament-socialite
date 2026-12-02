@@ -4,9 +4,11 @@
 >
     <div class="flex flex-col gap-y-6">
         @if ($messageBag->isNotEmpty())
-            @foreach($messageBag->all() as $value)
-                <p class="fi-fo-field-wrp-error-message text-danger-600 dark:text-danger-400">{{ __($value) }}</p>
-            @endforeach
+            <div class="fi-fo-field">
+                @foreach($messageBag->all() as $value)
+                    <p class="fi-fo-field-wrp-error-message">{{ __($value) }}</p>
+                @endforeach
+            </div>
         @endif
 
         @if (count($visibleProviders))
