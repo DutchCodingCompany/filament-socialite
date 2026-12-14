@@ -24,7 +24,7 @@ class PanelFromUrlQuery
 
     public static function encrypt(string $panel): string
     {
-        return Crypt::encrypt($panel);
+        return Crypt::encrypt($panel, false);
     }
 
     /**
@@ -37,7 +37,7 @@ class PanelFromUrlQuery
                 throw new DecryptException('State is not a string.');
             }
 
-            return Crypt::decrypt($request->get('state'));
+            return Crypt::decrypt($request->get('state'), false);
         } catch (DecryptException $e) {
             throw InvalidCallbackPayload::make($e);
         }

@@ -76,7 +76,7 @@ class SocialiteLoginAuthorizationTest extends TestCase
         $this->assertEquals($state, $urlQuery['state']);
 
         // Assert decrypting of the state gives the correct panel name.
-        $this->assertEquals($this::getPanelName(), Crypt::decrypt($state));
+        $this->assertEquals($this::getPanelName(), Crypt::decrypt($state, false));
 
         $user = new TestSocialiteUser();
         $user->email = $email;
