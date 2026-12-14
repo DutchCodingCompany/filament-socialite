@@ -2,6 +2,11 @@
 
 All notable changes to `filament-socialite` will be documented in this file.
 
+## [3.3.2 - 2026-12-14](https://github.com/DutchCodingCompany/filament-socialite/compare/3.3.1...3.3.2)
+
+## What's Changed
+* improve state decrypt by @JaZo in https://github.com/DutchCodingCompany/filament-socialite/commit/9eab92c703c222a973c9183044c1a7e0a4ef4b6b
+
 ## [3.3.1 - 2026-12-02](https://github.com/DutchCodingCompany/filament-socialite/compare/3.3.0...3.3.1)
 
 ## What's Changed
