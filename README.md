@@ -230,6 +230,46 @@ FilamentSocialitePlugin::make()
     });
 ```
 
+## Testing
+
+Use Mockatoo as a development-only OAuth provider so browser tests do not need a real provider application. Keep the real Socialite driver in production and replace its endpoints only outside production. For example, register a GitHub driver in a service provider:
+
+```php
+use Illuminate\Support\ServiceProvider;
+use Laravel\Socialite\Facades\Socialite;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        if (app()->environment('production')) {
+            return;
+        }
+
+        Socialite::extend('github', fn ($app) =>
+            new MockatooGitHubProvider(
+                $app['request'],
+                'mockatoo',
+                'mockatoo-secret',
+                url('/admin/oauth/callback/github'),
+            )
+        );
+    }
+}
+```
+
+`MockatooGitHubProvider` should extend Socialite's `GithubProvider`, use the Mockatoo origin (`https://app.mockatoo.globalunderdog.com` by default), and map the driver's authorization, token, profile, and email requests to Mockatoo's GitHub endpoints. The complete provider adapter is available in the [Laravel Socialite example](https://github.com/mockatoo/examples/tree/main/socialite-laravel/app/Socialite). Register the driver name in the plugin as usual:
+
+```php
+->providers([
+    Provider::make('github')
+        ->label('GitHub')
+        ->icon('fab-github'),
+])
+```
+
+Set the callback URL to match the panel route (for example, `/admin/oauth/callback/github`). Gate the override on a non-production environment, never commit real provider credentials to tests, and set `MOCKATOO_TEST_EMAIL` and `MOCKATOO_TEST_PASSWORD` only in your CI secrets.
+
 ## Events
 
 There are a few events dispatched during the authentication process:
