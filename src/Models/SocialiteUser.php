@@ -23,7 +23,7 @@ class SocialiteUser extends Model implements FilamentSocialiteUserContract
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\Illuminate\Database\Eloquent\Model, $this>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\Illuminate\Database\Eloquent\Model&\Illuminate\Contracts\Auth\Authenticatable, $this>
      */
     public function user(): BelongsTo
     {

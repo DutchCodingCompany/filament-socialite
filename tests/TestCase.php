@@ -13,7 +13,6 @@ use Filament\FilamentServiceProvider;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Illuminate\Contracts\Http\Kernel;
-use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Encryption\Encrypter;
 use Illuminate\Http\Request;
 use Illuminate\Session\Middleware\StartSession;
@@ -41,12 +40,6 @@ class TestCase extends Orchestra
         parent::setUp();
 
         Filament::setCurrentPanel(self::getPanelName());
-
-        Factory::guessFactoryNamesUsing(
-            fn (
-                string $modelName,
-            ) => 'DutchCodingCompany\\FilamentSocialite\\Database\\Factories\\'.class_basename($modelName).'Factory'
-        );
 
         $this->app?->make(Kernel::class)->pushMiddleware(StartSession::class);
     }

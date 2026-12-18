@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Collection;
 
 /**
- * @property Collection<\DutchCodingCompany\FilamentSocialite\Tests\Fixtures\TestTeam> $teams
+ * @property \Illuminate\Database\Eloquent\Collection<int, \DutchCodingCompany\FilamentSocialite\Tests\Fixtures\TestTeam> $teams
  */
 class TestTenantUser extends TestUser implements HasTenants
 {
