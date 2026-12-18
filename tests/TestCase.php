@@ -2,6 +2,8 @@
 
 namespace DutchCodingCompany\FilamentSocialite\Tests;
 
+use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
+use BladeUI\Icons\BladeIconsServiceProvider;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
 use DutchCodingCompany\FilamentSocialite\FilamentSocialiteServiceProvider;
 use DutchCodingCompany\FilamentSocialite\Models\Contracts\FilamentSocialiteUser as FilamentSocialiteUserContract;
@@ -12,6 +14,7 @@ use Filament\Facades\Filament;
 use Filament\FilamentServiceProvider;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
+use Filament\Support\SupportServiceProvider;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Encryption\Encrypter;
@@ -56,6 +59,9 @@ class TestCase extends Orchestra
         $this->registerTestPanel();
 
         return [
+            BladeIconsServiceProvider::class,
+            BladeHeroiconsServiceProvider::class,
+            SupportServiceProvider::class,
             FilamentServiceProvider::class,
             FilamentSocialiteServiceProvider::class,
             SocialiteServiceProvider::class,

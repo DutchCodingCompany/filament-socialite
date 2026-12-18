@@ -2,6 +2,7 @@
 
 namespace DutchCodingCompany\FilamentSocialite;
 
+use BackedEnum;
 use Closure;
 use DutchCodingCompany\FilamentSocialite\Traits\CanBeHidden;
 use Filament\Support\Colors\Color;
@@ -17,7 +18,7 @@ class Provider
 
     protected string $label;
 
-    protected string | null $icon = null;
+    protected string | BackedEnum | null $icon = null;
 
     /**
      * @var string | array{50: string, 100: string, 200: string, 300: string, 400: string, 500: string, 600: string, 700: string, 800: string, 900: string, 950: string} | null
@@ -84,14 +85,14 @@ class Provider
         return $this->label ?? Str::title($this->getName());
     }
 
-    public function icon(string | null $icon): static
+    public function icon(string | BackedEnum | null $icon): static
     {
         $this->icon = $icon;
 
         return $this;
     }
 
-    public function getIcon(): string | null
+    public function getIcon(): string | BackedEnum | null
     {
         return $this->icon;
     }
