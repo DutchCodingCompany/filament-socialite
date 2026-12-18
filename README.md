@@ -97,6 +97,14 @@ apps:
 https://example.com/oauth/callback/github
 ```
 
+This route is enabled by default. If you don't need it, you can disable it by publishing the config file and setting
+`multi_panel_callback` to `false`:
+
+```php
+// config/filament-socialite.php
+'multi_panel_callback' => false,
+```
+
 If in doubt, run `php artisan route:list` to see which routes are available to you.
 
 ### Icons

@@ -18,4 +18,18 @@ return [
         \Illuminate\Session\Middleware\AuthenticateSession::class,
         \Illuminate\View\Middleware\ShareErrorsFromSession::class,
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Multi-panel OAuth callback route
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, a generic `/oauth/callback/{provider}` route (named
+    | `oauth.callback`) is registered that determines the panel from the
+    | encrypted `state` input. This only works for stateful OAuth apps.
+    | Disable it if you only use the panel specific callback routes.
+    |
+    */
+
+    'multi_panel_callback' => true,
 ];
