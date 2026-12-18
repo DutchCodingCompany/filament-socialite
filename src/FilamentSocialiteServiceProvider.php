@@ -7,6 +7,7 @@ use Filament\Facades\Filament;
 use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentView;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Blade;
 use Spatie\LaravelPackageTools\Package;
@@ -55,14 +56,16 @@ class FilamentSocialiteServiceProvider extends PackageServiceProvider
             },
         );
 
-        if (
-            version_compare(app()->version(), '11.0', '>=')
-            && method_exists(VerifyCsrfToken::class, 'except')
-        ) {
-            VerifyCsrfToken::except([
-                '*/oauth/callback/*',
-                'oauth/callback/*',
-            ]);
+        $excludedUris = [
+            '*/oauth/callback/*',
+            'oauth/callback/*',
+        ];
+
+        // Laravel 13 renamed VerifyCsrfToken to PreventRequestForgery (VerifyCsrfToken remains as deprecated alias).
+        if (class_exists(PreventRequestForgery::class)) {
+            PreventRequestForgery::except($excludedUris);
+        } elseif (class_exists(VerifyCsrfToken::class)) {
+            VerifyCsrfToken::except($excludedUris);
         }
     }
 }

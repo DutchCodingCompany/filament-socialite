@@ -28,7 +28,7 @@ class Buttons extends Component
             $messageBag->add('login-failed', session()->pull('filament-socialite-login-error'));
         }
 
-        return view('filament-socialite::components.buttons', [
+        return $this->view('filament-socialite::components.buttons', [
             'providers' => $providers = $this->plugin->getProviders(),
             'visibleProviders' => array_filter($providers, fn (Provider $provider) => $provider->isVisible()),
             'socialiteRoute' => $this->plugin->getRoute(),
